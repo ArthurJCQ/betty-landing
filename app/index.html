@@ -13,7 +13,7 @@
     <script>
         // Store pages of the app. Leave empty until the app is live: the page then
         // says "Bientôt disponible". Once set, a phone goes straight to its store.
-        var APP_STORE_URL = '';
+        var APP_STORE_URL = 'https://apps.apple.com/fr/app/betty-pronos-au-bureau/id6838358344';
         var GOOGLE_PLAY_URL = '';
 
         // The mails' buttons point to /app/... (betty-api#128). With the app
@@ -83,17 +83,20 @@
     <script>
         (function () {
             var links = [['app-store', APP_STORE_URL], ['google-play', GOOGLE_PLAY_URL]];
-            var live = false;
             links.forEach(function (link) {
                 if (link[1]) {
                     var a = document.getElementById(link[0]);
                     a.href = link[1];
                     a.removeAttribute('aria-disabled');
-                    live = true;
                 }
             });
-            if (live && APP_STORE_URL && GOOGLE_PLAY_URL) {
-                document.getElementById('soon').hidden = true;
+            var soon = document.getElementById('soon');
+            if (APP_STORE_URL && GOOGLE_PLAY_URL) {
+                soon.hidden = true;
+            } else if (APP_STORE_URL) {
+                soon.textContent = 'Bientôt disponible sur Google Play.';
+            } else if (GOOGLE_PLAY_URL) {
+                soon.textContent = 'Bientôt disponible sur l’App Store.';
             }
         })();
     </script>
