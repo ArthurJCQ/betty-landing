@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Page introuvable — Betty</title>
+    <meta name="robots" content="noindex">
+    <link rel="icon" href="/brand/icon.svg" type="image/svg+xml">
+    <script>
+        // The mails' buttons point to screens of the app (/app/campaigns, /app/charity...).
+        // Without the app installed, they all land on the download page.
+        if (/^\/app(\/|$)/.test(location.pathname)) {
+            location.replace('/app/');
+        }
+    </script>
+    <style>
+        body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px; background: #F0F1F3; color: #15161C; font-family: 'DM Sans', system-ui, -apple-system, 'Segoe UI', sans-serif; text-align: center; }
+        h1 { margin: 0; font-size: 28px; }
+        a { display: inline-block; margin-top: 16px; color: #4D5262; }
+    </style>
+</head>
+<body>
+    <main>
+        <h1>Page introuvable</h1>
+        <a href="/">Retour à l’accueil</a>
+    </main>
+</body>
+</html>
