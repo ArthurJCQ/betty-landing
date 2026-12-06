@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Télécharger l’app Betty</title>
+    <meta name="description" content="Betty, les pronos au bureau : téléchargez l’app sur l’App Store ou Google Play.">
+    <meta name="robots" content="noindex">
+    <link rel="icon" href="/brand/icon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+    <script>
+        // Store pages of the app. Leave empty until the app is live: the page then
+        // says "Bientôt disponible". Once set, a phone goes straight to its store.
+        var APP_STORE_URL = '';
+        var GOOGLE_PLAY_URL = '';
+
+        // The mails' buttons point to /app/... (betty-api#128). With the app
+        // installed, iOS and Android open it directly (universal links / App Links,
+        // see /.well-known); this page is only reached without it.
+        (function () {
+            var ua = navigator.userAgent || '';
+            var ios = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+            var android = /Android/.test(ua);
+            var store = ios ? APP_STORE_URL : android ? GOOGLE_PLAY_URL : '';
+            if (store) {
+                location.replace(store);
+            }
+            document.documentElement.className = ios ? 'ios' : android ? 'android' : 'desktop';
+        })();
+    </script>
+    <style>
+        /* Tokens from the app's "Pile" design, as in /index.html. */
+        :root {
+            --primary: #001733;
+            --on-primary: #FFFFFF;
+            --p06: #F0F1F3;
+            --secondary-ink: #D33857;
+            --text: #15161C;
+            --muted: #4D5262;
+            --white: #FFFFFF;
+            --radius-xl: 28px;
+            --font: 'DM Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+        }
+        *, *::before, *::after { box-sizing: border-box; }
+        body {
+            margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center;
+            padding: 24px; background: var(--p06); color: var(--text); font-family: var(--font);
+            -webkit-font-smoothing: antialiased;
+        }
+        h1, p { margin: 0; }
+        .card { width: 100%; max-width: 440px; padding: 40px 28px; border-radius: var(--radius-xl); background: var(--white); text-align: center; }
+        .logo { width: 72px; height: 72px; border-radius: 24px; }
+        h1 { margin-top: 24px; font-size: 28px; line-height: 1.15; letter-spacing: -.6px; font-weight: 700; }
+        .lead { margin-top: 12px; font-size: 17px; line-height: 1.5; color: var(--muted); }
+        .stores { margin-top: 28px; display: flex; flex-direction: column; gap: 10px; }
+        .store {
+            display: flex; align-items: center; justify-content: center; gap: 10px; height: 56px; padding: 0 20px;
+            border-radius: 999px; background: var(--primary); color: var(--on-primary);
+            font: 600 16px var(--font); text-decoration: none;
+        }
+        .store small { font-weight: 500; opacity: .75; }
+        .store[aria-disabled="true"] { opacity: .45; cursor: default; }
+        .soon { margin-top: 20px; font-size: 15px; font-weight: 600; color: var(--secondary-ink); }
+        .home { display: inline-block; margin-top: 28px; font-size: 15px; color: var(--muted); }
+        /* A phone only sees its own store; a computer sees both. */
+        html.ios .store.play, html.android .store.apple { display: none; }
+    </style>
+</head>
+<body>
+    <main class="card">
+        <img src="/brand/icon.svg" alt="" class="logo">
+        <h1>Betty se joue dans l’app</h1>
+        <p class="lead">Pronos au bureau, coup de pouce aux assos&nbsp;: installez Betty puis connectez-vous avec le compte Google de votre entreprise.</p>
+        <div class="stores">
+            <a class="store apple" id="app-store" aria-disabled="true">App Store <small>iPhone</small></a>
+            <a class="store play" id="google-play" aria-disabled="true">Google Play <small>Android</small></a>
+        </div>
+        <p class="soon" id="soon">Bientôt disponible sur l’App Store et Google Play.</p>
+        <a class="home" href="/">Découvrir Betty</a>
+    </main>
+    <script>
+        (function () {
+            var links = [['app-store', APP_STORE_URL], ['google-play', GOOGLE_PLAY_URL]];
+            var live = false;
+            links.forEach(function (link) {
+                if (link[1]) {
+                    var a = document.getElementById(link[0]);
+                    a.href = link[1];
+                    a.removeAttribute('aria-disabled');
+                    live = true;
+                }
+            });
+            if (live && APP_STORE_URL && GOOGLE_PLAY_URL) {
+                document.getElementById('soon').hidden = true;
+            }
+        })();
+    </script>
+</body>
+</html>

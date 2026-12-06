@@ -1,0 +1,17 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": [
+          "4KWVYWT5TD.dev.artysan.betty",
+          "4KWVYWT5TD.dev.artysan.betty.preview",
+          "4KWVYWT5TD.dev.artysan.betty.dev"
+        ],
+        "components": [
+          { "/": "/app", "comment": "Mail buttons: open the app (betty-api#128)" },
+          { "/": "/app/*" }
+        ]
+      }
+    ]
+  }
+}

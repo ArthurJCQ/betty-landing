@@ -7,6 +7,14 @@ step:
 - `conditions.html`: terms of use
 - `confidentialite.html`: privacy policy
 - `brand/`: icon and logotypes (SVG)
+- `app/index.html`: where every mail button of the API points (`/app`, `/app/campaigns`...). With
+  the app installed, the phone opens it instead (universal links / App Links). Without it, the page
+  sends a phone to its store and shows both stores on a computer. Set `APP_STORE_URL` and
+  `GOOGLE_PLAY_URL` at the top of the file once the app is live: until then it says "Bientôt
+  disponible". `404.html` sends any other `/app/...` path there.
+- `.well-known/`: `apple-app-site-association` and `assetlinks.json`, which let the app open
+  `/app/*` links (Apple Team ID, Play app signing certificate). `.nojekyll` keeps GitHub Pages from
+  dropping this dot-folder.
 
 ## Preview locally
 

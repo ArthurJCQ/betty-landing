@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "dev.artysan.betty",
+      "sha256_cert_fingerprints": [
+        "08:AB:29:A6:C7:ED:DF:58:7A:A6:23:EC:52:C7:D1:98:93:D7:E2:D9:6D:F4:9E:F0:4D:50:2B:D4:01:68:59:07"
+      ]
+    }
+  }
+]
